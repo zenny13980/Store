@@ -5,185 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LAGUNA STORE</title>
   <style>
-    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 12px;
-      background-color: #0b1020;
+      background: #0b1020;
       color: #eef2ff;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
     }
     .wrap {
-      max-width: 980px;
+      max-width: 900px;
       margin: 0 auto;
-      background-color: #121a33;
-      border: 2px solid #334155;
-      border-radius: 26px;
-      padding: 22px 16px;
-    }
-    h1 { margin: 0; font-size: 34px; line-height: 1.05; }
-    .sub { margin: 6px 0 16px; color: #cbd5e1; font-size: 16px; line-height: 1.45; }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: 2px solid #94a3b8;
-      background: #1d2747;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .pill.primary { background: #5865f2; border-color: #c7d2fe; }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      padding: 12px 16px;
-      border-radius: 999px;
-      border: 2px solid #475569;
-      background: #0f172a;
-      color: #e2e8f0;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #5865f2;
-      border-color: #c7d2fe;
-      color: #fff;
-    }
-
-    .menu-section {
-      display: none;
-      background: #0f172a;
+      background: #121a33;
       border: 2px solid #334155;
       border-radius: 22px;
-      padding: 18px 14px;
-      margin-bottom: 16px;
+      padding: 18px;
     }
-    .menu-section.active { display: block; }
-    .menu-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #1e293b;
-    }
-    .menu-head h2 { margin: 0; font-size: 24px; }
-    .menu-head span { color: #93c5fd; font-size: 14px; font-weight: 700; }
-
-    .list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 12px;
-    }
-    .prod {
-      background: #141318;
-      border: 2px solid #3f3f46;
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .prod h3 { margin: 0 0 6px; font-size: 21px; }
-    .prod p { margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.45; }
-    .prod-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .price { font-size: 20px; font-weight: 900; color: #7dd3fc; }
-    .add-btn {
-      padding: 10px 15px;
-      border-radius: 12px;
-      border: 2px solid #94a3b8;
+    h1 { margin: 0 0 6px; font-size: 32px; }
+    .sub { margin: 0 0 16px; color: #cbd5e1; font-size: 16px; }
+    .top-link {
+      display: inline-block;
+      padding: 12px 18px;
+      margin: 0 8px 14px 0;
+      border-radius: 999px;
       background: #35384b;
       color: #fff;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+      border: 2px solid #94a3b8;
     }
-    .add-btn:hover { background: #5865f2; border-color: #c7d2fe; }
-
-    /* Meniu Coș */
-    .cart-panel {
-      display: none;
-      background: #141b34;
-      border: 2px solid #60a5fa;
-      border-radius: 22px;
-      padding: 18px 16px;
-      margin-top: 12px;
-    }
-    .cart-panel.open { display: block; }
-    .cart-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    details {
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 14px;
       margin-bottom: 12px;
     }
-    .cart-head h2 { margin: 0; font-size: 22px; }
-    label { display: block; font-size: 14px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-    input[type="text"] {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid #475569;
-      background: #0b1020;
-      color: #fff;
-      font-size: 16px;
-      margin-bottom: 12px;
-    }
-    .cart-items { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
-    .cart-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #0b1020;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-    .rm-btn {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 0;
-      background: #7f1d1d;
-      color: #fecaca;
-      font-weight: 700;
+    summary {
+      font-size: 22px;
+      font-weight: bold;
       cursor: pointer;
+      list-style: none;
     }
-    .total { font-size: 20px; font-weight: 900; color: #7dd3fc; margin-bottom: 12px; }
-    .summary {
-      display: none;
-      background: #020617;
-      border: 1px solid #38bdf8;
+    .item {
+      background: #141318;
+      border: 1px solid #3f3f46;
       border-radius: 12px;
       padding: 12px;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 13px;
-      white-space: pre-wrap;
-      color: #e0f2fe;
-      margin-bottom:
+      margin-top: 10px;
+    }
+    .item b { font-size: 18px; display: block; margin-bottom: 4px; }
+    .price { color: #7dd3fc; font-weight: bold; margin-top: 6px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>LAGUNA STORE</h1>
+    <p class="sub">Apasă pe fiecare meniu ca să vezi produsele. Comenzile se fac pe ticket.</p>
+
+    <a class="top-link" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a class="top-link" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer">Ticket Support</a>
+
+    <details open>
+      <summary>Rank-uri</summary>
+      <div class="item"><b>VIP</b>Prefix [VIP], 2x /sethome, kit zilnic.<span class="price">€4.99</span></div>
+      <div class="
