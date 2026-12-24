@@ -8,46 +8,563 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 14px;
-      background: #090d16;
+      min-height: 100vh;
+      padding: 16px 12px 36px;
+      background: radial-gradient(circle at 50% 0%, #1d4ed8 0%, #0b192c 38%, #09090b 75%);
       color: #f4f4f5;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
     }
-    .page {
-      max-width: 640px;
+    .container {
+      max-width: 540px;
       margin: 0 auto;
     }
-    .header {
-      background: #121a2e;
-      border: 1px solid #263454;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
+
+    /* Header brand */
+    .brand-hero {
       text-align: center;
+      padding: 20px 10px 26px;
     }
-    .header h1 {
-      margin: 0 0 6px;
+    .brand-emblem {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 10px;
+      border-radius: 26px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .brand-title {
+      margin: 0;
       font-size: 28px;
-      letter-spacing: 2px;
+      letter-spacing: 0.14em;
+      font-weight: 900;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
     }
-    .header p {
-      margin: 0 0 12px;
-      color: #cbd5e1;
-      font-size: 14px;
-    }
-    .row-btns {
+    .top-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
     }
-    .btn {
-      display: inline-block;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid #3b4f7a;
-      background: #1d2946;
+    .top-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(24, 24, 27, 0.85);
       color: #fff;
       text-decoration: none;
-      font-weight: bold;
-      font-size: 
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Card Meniu (ca în prima poză) */
+    .menu-card {
+      background: #141312;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .menu-label {
+      margin: 0 0 20px;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #d4d4d8;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+    .menu-list {
+      display: grid;
+      gap: 8px;
+    }
+    .menu-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #f4f4f5;
+      font-size: 20px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .menu-row:hover, .menu-row.active {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .menu-icon {
+      width: 34px;
+      text-align: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Secțiune produse (ca în a doua poză) */
+    .section-view {
+      display: none;
+      margin-top: 18px;
+    }
+    .section-view.active {
+      display: block;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+    .back-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #18181b;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .product-card {
+      background: #191817;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 28px 22px;
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .product-art {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+    }
+    .art-willow  { background: radial-gradient(circle, #38bdf8 0%, #0f172a 75%); }
+    .art-infernal{ background: radial-gradient(circle, #c084fc 0%, #2e1065 75%); }
+    .art-immortal{ background: radial-gradient(circle, #facc15 0%, #7c2d12 75%); }
+    .art-key     { background: radial-gradient(circle, #fb923c 0%, #1f2937 75%); }
+    .art-cos     { background: radial-gradient(circle, #60a5fa 0%, #1e1b4b 75%); }
+    .art-curr    { background: radial-gradient(circle, #34d399 0%, #064e3b 75%); }
+
+    .product-name {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 800;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+    .price-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .price-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #e4e4e7;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+    .badge-sub {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #27272a;
+      color: #d4d4d8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .product-desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #a1a1aa;
+      line-height: 1.45;
+    }
+    .buy-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #3b3c42;
+      color: #f4f4f5;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .buy-btn:hover { background: #4b4d56; }
+
+    /* Coș / Comandă */
+    .cart-box {
+      display: none;
+      margin-top: 18px;
+      background: #141312;
+      border: 1px solid #60a5fa;
+      border-radius: 22px;
+      padding: 20px;
+    }
+    .cart-box.open { display: block; }
+    .cart-box h3 { margin: 0 0 12px; font-size: 20px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #3f3f46;
+      background: #09090b;
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .cart-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #191817;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .rm-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: #7f1d1d;
+      color: #fecaca;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .summary {
+      display: none;
+      background: #09090b;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 12px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .status { color: #93c5fd; font-size: 14px; margin-top: 8px; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand-hero">
+      <div class="brand-emblem">🌊</div>
+      <h1 class="brand-title">LAGUNA</h1>
+      <div class="top-bar">
+        <button class="top-btn" type="button" onclick="showMenu()">Meniu</button>
+        <button class="top-btn" type="button" onclick="toggleCart()">Coș (<span id="cartCount">0</span>)</button>
+        <a class="top-btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </div>
+
+    <!-- MENIU PRINCIPAL (ca în prima poză) -->
+    <section id="mainMenu" class="menu-card">
+      <p class="menu-label">MENIU</p>
+      <div class="menu-list">
+        <button class="menu-row" type="button" onclick="openSection('rankuri')">
+          <span class="menu-icon">👑</span><span>Rankuri</span>
+        </button>
+        <button class="menu-row" type="button" onclick="openSection('cosmetice')">
+          <span class="menu-icon">✨</span><span>Cosmetice</span>
+        </button>
+        <button class="menu-row" type="button" onclick="openSection('keys')">
+          <span class="menu-icon">🔑</span><span>Crate Keys</span>
+        </button>
+        <button class="menu-row" type="button" onclick="openSection('gems')">
+          <span class="menu-icon">💎</span><span>Gems</span>
+        </button>
+        <button class="menu-row" type="button" onclick="openSection('points')">
+          <span class="menu-icon">🪙</span><span>LagunaPoints</span>
+        </button>
+        <button class="menu-row" type="button" onclick="openSection('money')">
+          <span class="menu-icon">💰</span><span>Money</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- RANKURI (stilul din a doua poză: Willow, Infernal, Immortal) -->
+    <section id="sec-rankuri" class="section-view">
+      <div class="section-head">
+        <h2>Rankuri</h2>
+        <button class="back-btn" type="button" onclick="showMenu()">← Meniu</button>
+      </div>
+
+      <article class="product-card">
+        <div class="product-art art-willow">🛡️</div>
+        <h3 class="product-name">Willow</h3>
+        <div class="price-line">
+          <span class="price-val">4.99 EUR</span>
+          <span class="badge-sub">Abonament</span>
+        </div>
+        <p class="product-desc">Prefix Willow, 3x /sethome, kit zilnic și acces la /ah.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('Willow', 4.99)">Cumpără</button>
+      </article>
+
+      <article class="product-card">
+        <div class="product-art art-infernal">⚔️</div>
+        <h3 class="product-name">Infernal</h3>
+        <div class="price-line">
+          <span class="price-val">9.99 EUR</span>
+        </div>
+        <p class="product-desc">Prefix Infernal, 6x /sethome, /enderchest, /craft și prioritate.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('Infernal', 9.99)">Cumpără</button>
+      </article>
+
+      <article class="product-card">
+        <div class="product-art art-immortal">🏆</div>
+        <h3 class="product-name">Immortal</h3>
+        <div class="price-line">
+          <span class="price-val">14.99 EUR</span>
+        </div>
+        <p class="product-desc">Prefix Immortal, /fly în lobby, 10x /sethome și kit săptămânal.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('Immortal', 14.99)">Cumpără</button>
+      </article>
+    </section>
+
+    <!-- COSMETICE -->
+    <section id="sec-cosmetice" class="section-view">
+      <div class="section-head">
+        <h2>Cosmetice</h2>
+        <button class="back-btn" type="button" onclick="showMenu()">← Meniu</button>
+      </div>
+      <article class="product-card">
+        <div class="product-art art-cos">🪽</div>
+        <h3 class="product-name">Elytra Trails</h3>
+        <div class="price-line"><span class="price-val">3.99 EUR</span></div>
+        <p class="product-desc">Particule vizuale la zbor în Survival și Lobby.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('Elytra Trails', 3.99)">Cumpără</button>
+      </article>
+      <article class="product-card">
+        <div class="product-art art-cos">✨</div>
+        <h3 class="product-name">Kill Effects</h3>
+        <div class="price-line"><span class="price-val">4.99 EUR</span></div>
+        <p class="product-desc">Efecte vizuale la eliminare în arenă.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('Kill Effects', 4.99)">Cumpără</button>
+      </article>
+    </section>
+
+    <!-- CRATE KEYS -->
+    <section id="sec-keys" class="section-view">
+      <div class="section-head">
+        <h2>Crate Keys</h2>
+        <button class="back-btn" type="button" onclick="showMenu()">← Meniu</button>
+      </div>
+      <article class="product-card">
+        <div class="product-art art-key">🔑</div>
+        <h3 class="product-name">3x Laguna Key</h3>
+        <div class="price-line"><span class="price-val">4.99 EUR</span></div>
+        <p class="product-desc">Chei pentru loot custom de Survival.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('3x Laguna Key', 4.99)">Cumpără</button>
+      </article>
+      <article class="product-card">
+        <div class="product-art art-key">🗝️</div>
+        <h3 class="product-name">5x PvP Mace Key</h3>
+        <div class="price-line"><span class="price-val">12.99 EUR</span></div>
+        <p class="product-desc">Chei pentru arena CPvP și efecte custom de mace.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('5x PvP Mace Key', 12.99)">Cumpără</button>
+      </article>
+    </section>
+
+    <!-- GEMS -->
+    <section id="sec-gems" class="section-view">
+      <div class="section-head">
+        <h2>Gems</h2>
+        <button class="back-btn" type="button" onclick="showMenu()">← Meniu</button>
+      </div>
+      <article class="product-card">
+        <div class="product-art art-curr">💎</div>
+        <h3 class="product-name">1,000 Gems</h3>
+        <div class="price-line"><span class="price-val">5.99 EUR</span></div>
+        <p class="product-desc">Monedă premium pentru upgrade-uri în joc.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('1,000 Gems', 5.99)">Cumpără</button>
+      </article>
+    </section>
+
+    <!-- LAGUNAPOINTS -->
+    <section id="sec-points" class="section-view">
+      <div class="section-head">
+        <h2>LagunaPoints</h2>
+        <button class="back-btn" type="button" onclick="showMenu()">← Meniu</button>
+      </div>
+      <article class="product-card">
+        <div class="product-art art-curr">🪙</div>
+        <h3 class="product-name">500 LagunaPoints</h3>
+        <div class="price-line"><span class="price-val">3.99 EUR</span></div>
+        <p class="product-desc">Puncte de comunitate pentru recompense speciale.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('500 LagunaPoints', 3.99)">Cumpără</button>
+      </article>
+    </section>
+
+    <!-- MONEY -->
+    <section id="sec-money" class="section-view">
+      <div class="section-head">
+        <h2>Money</h2>
+        <button class="back-btn" type="button" onclick="showMenu()">← Meniu</button>
+      </div>
+      <article class="product-card">
+        <div class="product-art art-curr">💰</div>
+        <h3 class="product-name">$250,000 In-Game</h3>
+        <div class="price-line"><span class="price-val">4.49 EUR</span></div>
+        <p class="product-desc">Bani în economie pentru shop și trade-uri.</p>
+        <button class="buy-btn" type="button" onclick="buyProduct('$250,000 In-Game', 4.49)">Cumpără</button>
+      </article>
+    </section>
+
+    <!-- COȘ / COMANDĂ -->
+    <section id="cartBox" class="cart-box">
+      <h3>Coșul tău</h3>
+      <input id="mcNick" type="text" placeholder="Nickname Minecraft (ex: zenny13980)" maxlength="20">
+      <ul id="cartList" class="cart-list"></ul>
+      <div id="cartTotal" class="price-val" style="margin-bottom:12px;">Total: 0.00 EUR</div>
+      <div id="orderSummary" class="summary"></div>
+      <div class="top-bar" style="justify-content:flex-start;margin-top:0;">
+        <button class="top-btn" type="button" onclick="copyOrder()">Generează &amp; Copiază</button>
+        <a class="top-btn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer">Ticket Support</a>
+        <button class="top-btn" type="button" onclick="toggleCart(false)">Închide</button>
+      </div>
+      <div id="cartStatus" class="status"></div>
+    </section>
+  </div>
+
+  <script>
+    var cart = [];
+    var sections = ["rankuri", "cosmetice", "keys", "gems", "points", "money"];
+
+    function showMenu() {
+      document.getElementById("mainMenu").style.display = "block";
+      for (var i = 0; i < sections.length; i++) {
+        document.getElementById("sec-" + sections[i]).classList.remove("active");
+      }
+    }
+
+    function openSection(name) {
+      document.getElementById("mainMenu").style.display = "none";
+      for (var i = 0; i < sections.length; i++) {
+        var el = document.getElementById("sec-" + sections[i]);
+        if (sections[i] === name) el.classList.add("active");
+        else el.classList.remove("active");
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function toggleCart(force) {
+      var box = document.getElementById("cartBox");
+      if (typeof force === "boolean") box.classList.toggle("open", force);
+      else box.classList.toggle("open");
+      renderCart();
+    }
+
+    function buyProduct(name, price) {
+      var found = null;
+      for (var i = 0; i < cart.length; i++) {
+        if (cart[i].name === name) { found = cart[i]; break; }
+      }
+      if (found) found.qty += 1;
+      else cart.push({ name: name, price: price, qty: 1 });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      var list = document.getElementById("cartList");
+      var totalEl = document.getElementById("cartTotal");
+      var countEl = document.getElementById("cartCount");
+      var qty = 0;
+      var total = 0;
+      list.innerHTML = "";
+
+      if (cart.length === 0) {
+        var empty = document.createElement("li");
+        empty.className = "cart-row";
+        empty.textContent = "Coșul este gol.";
+        list.appendChild(empty);
+      } else {
+        for (var i = 0; i < cart.length; i++) {
+          var item = cart[i];
+          qty += item.qty;
+          total += item.qty * item.price;
+
+          var li = document.createElement("li");
+          li.className = "cart-row";
+
+          var span = document.createElement("span");
+          span.textContent = item.qty + "x " + item.name + " (" + (item.qty * item.price).toFixed(2) + " EUR)";
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rm-btn";
+          btn.textContent = "Șterge";
+          btn.setAttribute("data-i", String(i));
+          btn.onclick = function () { removeItem(Number(this.getAttribute("data-i"))); };
+
+          li.appendChild(span);
+          li.appendChild(btn);
+          list.appendChild(li);
+        }
+      }
+      countEl.textContent = String(qty);
+      totalEl.textContent = "Total: " + total.toFixed(2) + " EUR";
+    }
+
+    function copyOrder() {
+      var nick = document.getElementById("mcNick").value.trim();
+      var status = document.getElementById("cartStatus");
+      var summary = document.getElementById("orderSummary");
+
+      if (!nick) { status.textContent = "Introdu nickname-ul tău de Minecraft."; return; }
+      if (cart.length === 0) { status.textContent = "Adaugă un produs în coș."; return; }
+
+      var total = 0;
+      var lines = ["COMANDĂ LAGUNA STORE", "Nick: " + nick];
+      for (var i = 0; i < cart.length; i++) {
+        var sub = cart[i].qty * cart[i].price;
+        total += sub;
+        lines.push("- " + cart[i].qty + "x " + cart[i].name + " (" + sub.toFixed(2) + " EUR)");
+      }
+      lines.push("Total: " + total.toFixed(2) + " EUR");
+      var text = lines.join("\n");
+
+      summary.textContent = text;
+      summary.style.display = "block";
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          status.textContent = "Comanda a fost copiată. Lipește-o în Ticket Support.";
+        }, function () {
+          status.textContent = "Copiază manual comanda de mai sus.";
+        });
+      } else {
+        status.textContent = "Copiază manual comanda de mai sus.";
+      }
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
