@@ -8,7 +8,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 14px;
+      padding: 12px;
       background-color: #0b1020;
       color: #eef2ff;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -19,30 +19,16 @@
       background-color: #121a33;
       border: 2px solid #334155;
       border-radius: 26px;
-      padding: 24px 18px;
+      padding: 22px 16px;
     }
-    .top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-    h1 {
-      margin: 0;
-      font-size: 36px;
-      line-height: 1.05;
-    }
-    .sub {
-      margin: 6px 0 0;
-      color: #cbd5e1;
-      font-size: 16px;
-    }
+    h1 { margin: 0; font-size: 34px; line-height: 1.05; }
+    .sub { margin: 6px 0 16px; color: #cbd5e1; font-size: 16px; line-height: 1.45; }
+
     .top-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 18px;
     }
     .pill {
       display: inline-flex;
@@ -54,175 +40,133 @@
       background: #1d2747;
       color: #fff;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
       cursor: pointer;
     }
-    .pill.primary {
-      background: #5865f2;
-      border-color: #a5b4fc;
-    }
-    .filters {
+    .pill.primary { background: #5865f2; border-color: #c7d2fe; }
+
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .filter-btn {
-      padding: 11px 16px;
+    .tab-btn {
+      padding: 12px 16px;
       border-radius: 999px;
-      border: 1px solid #475569;
+      border: 2px solid #475569;
       background: #0f172a;
       color: #e2e8f0;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
       cursor: pointer;
     }
-    .filter-btn.active {
+    .tab-btn.active {
       background: #5865f2;
       border-color: #c7d2fe;
       color: #fff;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+
+    .menu-section {
+      display: none;
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 22px;
+      padding: 18px 14px;
+      margin-bottom: 16px;
     }
-    .item {
+    .menu-section.active { display: block; }
+    .menu-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .menu-head h2 { margin: 0; font-size: 24px; }
+    .menu-head span { color: #93c5fd; font-size: 14px; font-weight: 700; }
+
+    .list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .prod {
       background: #141318;
       border: 2px solid #3f3f46;
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: #232a46;
-      color: #a5b4fc;
-      margin-bottom: 8px;
-    }
-    .item h2 {
-      margin: 0 0 6px;
-      font-size: 22px;
-    }
-    .item p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 15px;
-      line-height: 1.45;
-    }
-    .price-row {
+    .prod h3 { margin: 0 0 6px; font-size: 21px; }
+    .prod p { margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.45; }
+    .prod-foot {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      margin-top: 6px;
     }
-    .price {
-      font-size: 22px;
-      font-weight: 900;
-      color: #7dd3fc;
-    }
+    .price { font-size: 20px; font-weight: 900; color: #7dd3fc; }
     .add-btn {
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 0;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 2px solid #94a3b8;
       background: #35384b;
       color: #fff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
-      border: 2px solid #94a3b8;
     }
-    .add-btn:hover {
-      background: #5865f2;
-      border-color: #c7d2fe;
-    }
+    .add-btn:hover { background: #5865f2; border-color: #c7d2fe; }
 
-    /* Modal Coș */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 18, 0.86);
+    /* Meniu Coș */
+    .cart-panel {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 999;
-    }
-    .backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 580px;
-      max-height: 88vh;
-      overflow-y: auto;
       background: #141b34;
       border: 2px solid #60a5fa;
-      border-radius: 24px;
-      padding: 22px 18px;
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-top: 12px;
     }
-    .modal-head {
+    .cart-panel.open { display: block; }
+    .cart-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .modal-head h2 { margin: 0; font-size: 24px; }
-    .close-x {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid #64748b;
-      background: #0f172a;
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-    }
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
+    .cart-head h2 { margin: 0; font-size: 22px; }
+    label { display: block; font-size: 14px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
     input[type="text"] {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid #475569;
       background: #0b1020;
       color: #fff;
       font-size: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .cart-list {
-      list-style: none;
-      margin: 0 0 14px;
-      padding: 0;
-      display: grid;
-      gap: 8px;
-    }
+    .cart-items { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
     .cart-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: #0f172a;
+      background: #0b1020;
       border: 1px solid #334155;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 15px;
+      padding: 10px 12px;
+      font-size: 14px;
     }
-    .remove-btn {
+    .rm-btn {
       padding: 6px 10px;
       border-radius: 8px;
       border: 0;
@@ -231,169 +175,15 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .total {
-      font-size: 20px;
-      font-weight: 900;
-      margin: 8px 0 14px;
-      color: #7dd3fc;
-    }
-    .summary-box {
+    .total { font-size: 20px; font-weight: 900; color: #7dd3fc; margin-bottom: 12px; }
+    .summary {
+      display: none;
       background: #020617;
       border: 1px solid #38bdf8;
       border-radius: 12px;
       padding: 12px;
       font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 14px;
+      font-size: 13px;
       white-space: pre-wrap;
       color: #e0f2fe;
-      margin-bottom: 12px;
-      display: none;
-    }
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .status {
-      margin-top: 10px;
-      font-size: 14px;
-      color: #93c5fd;
-      min-height: 1.2em;
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1>LAGUNA STORE</h1>
-        <p class="sub">Rank-uri, crate-uri custom și cosmetice pentru survival &amp; CPvP.</p>
-      </div>
-      <div class="top-actions">
-        <a class="pill" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener noreferrer">Discord</a>
-        <button id="openCartBtn" class="pill primary" type="button">Coș (<span id="cartCount">0</span>)</button>
-      </div>
-    </div>
-
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-cat="all" type="button">Toate</button>
-      <button class="filter-btn" data-cat="ranks" type="button">Rank-uri</button>
-      <button class="filter-btn" data-cat="crates" type="button">Crate-uri</button>
-      <button class="filter-btn" data-cat="cosmetics" type="button">Cosmetice</button>
-    </div>
-
-    <div class="grid" id="storeGrid"></div>
-  </div>
-
-  <div class="backdrop" id="cartModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>Coșul tău</h2>
-        <button class="close-x" id="closeCartBtn" type="button">&times;</button>
-      </div>
-
-      <label for="mcNick">Nickname Minecraft (obligatoriu)</label>
-      <input id="mcNick" type="text" placeholder="Ex: zenny13980" maxlength="20">
-
-      <ul class="cart-list" id="cartList"></ul>
-      <div class="total" id="cartTotal">Total: €0.00</div>
-
-      <div class="summary-box" id="orderSummary"></div>
-
-      <div class="modal-actions">
-        <button class="pill primary" id="checkoutBtn" type="button">Generează &amp; Copiază comanda</button>
-        <a class="pill" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer">Deschide Ticket Support</a>
-      </div>
-      <div class="status" id="cartStatus"></div>
-    </div>
-  </div>
-
-  <script>
-    const PRODUCTS = [
-      { id: "vip", cat: "ranks", tag: "Rank", name: "VIP", desc: "Prefix VIP, 2x /sethome și acces la kit zilnic.", price: 4.99 },
-      { id: "mvp", cat: "ranks", tag: "Rank", name: "MVP", desc: "Prefix MVP, /enderchest, /craft și prioritate la intrare.", price: 9.99 },
-      { id: "laguna", cat: "ranks", tag: "Rank", name: "LAGUNA+", desc: "Cel mai mare rank: /fly în lobby, 6x /sethome și kit săptămânal.", price: 19.99 },
-      { id: "crate-3", cat: "crates", tag: "Crate", name: "3x Laguna Crate Key", desc: "Chei pentru loot custom, arme și resurse rare.", price: 5.99 },
-      { id: "crate-10", cat: "crates", tag: "Crate", name: "10x Laguna Crate Key", desc: "Pachet mare cu șanse ridicate la iteme mythice.", price: 14.99 },
-      { id: "elytra-trail", cat: "cosmetics", tag: "Cosmetic", name: "Elytra Trails Pack", desc: "Particule vizuale la zbor fără avantaj în luptă.", price: 3.99 }
-    ];
-
-    const grid = document.getElementById("storeGrid");
-    const cartModal = document.getElementById("cartModal");
-    const cartList = document.getElementById("cartList");
-    const cartCount = document.getElementById("cartCount");
-    const cartTotal = document.getElementById("cartTotal");
-    const cartStatus = document.getElementById("cartStatus");
-    const orderSummary = document.getElementById("orderSummary");
-    const mcNick = document.getElementById("mcNick");
-
-    let activeCat = "all";
-    let cart = [];
-
-    function renderProducts() {
-      const list = activeCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
-      grid.innerHTML = list.map(p => `
-        <article class="item">
-          <div>
-            <span class="badge">${p.tag}</span>
-            <h2>${p.name}</h2>
-            <p>${p.desc}</p>
-          </div>
-          <div class="price-row">
-            <span class="price">€${p.price.toFixed(2)}</span>
-            <button class="add-btn" type="button" onclick="addToCart('${p.id}')">Adaugă</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function addToCart(id) {
-      const prod = PRODUCTS.find(p => p.id === id);
-      if (!prod) return;
-      const existing = cart.find(i => i.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...prod, qty: 1 });
-      renderCart();
-    }
-
-    function removeFromCart(id) {
-      cart = cart.filter(i => i.id !== id);
-      renderCart();
-    }
-
-    function renderCart() {
-      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-      const totalPrice = cart.reduce((s, i) => s + i.qty * i.price, 0);
-      cartCount.textContent = totalQty;
-      cartTotal.textContent = `Total: €${totalPrice.toFixed(2)}`;
-
-      if (cart.length === 0) {
-        cartList.innerHTML = `<li class="cart-row">Coșul este gol.</li>`;
-      } else {
-        cartList.innerHTML = cart.map(i => `
-          <li class="cart-row">
-            <span><strong>${i.qty}x</strong> ${i.name} (€${(i.qty * i.price).toFixed(2)})</span>
-            <button class="remove-btn" type="button" onclick="removeFromCart('${i.id}')">Șterge</button>
-          </li>
-        `).join("");
-      }
-    }
-
-    document.getElementById("filters").addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      activeCat = btn.dataset.cat;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
-      renderProducts();
-    });
-
-    document.getElementById("openCartBtn").onclick = () => {
-      cartStatus.textContent = "";
-      orderSummary.style.display = "none";
-      renderCart();
-      cartModal.classList.add("open");
-    };
-    document.getElementById("closeCartBtn").onclick = () => cartModal.classList.remove("open");
-    cartModal.onclick = (e) => { if (e.target === cartModal) cartModal.classList.remove("open"); };
-
-    document
+      margin-bottom:
